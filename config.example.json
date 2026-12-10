@@ -1,0 +1,34 @@
+{
+  "demo_only": true,
+  "emergency_number_australia": "000",
+  "family_contacts": [
+    {
+      "name": "Sam",
+      "note": "demo contact, no real number",
+      "role": "daughter, next of kin"
+    },
+    {
+      "name": "Pat",
+      "note": "demo contact, no real number",
+      "role": "son"
+    }
+  ],
+  "gps_home": {
+    "lat": -26.652,
+    "lon": 153.095,
+    "note": "Demo coordinates only (Coolum, Queensland, as an example). Do not enter a real person's location.",
+    "radius_m": 200
+  },
+  "person_name": "Alex",
+  "person_note": "Demo person only, made-up, no real person",
+  "real_gps": false,
+  "safe_zone": {
+    "name": "Home",
+    "x_max": 75,
+    "x_min": 25,
+    "y_max": 80,
+    "y_min": 20
+  },
+  "support_service": "Dementia Australia 1800 100 500 (demo note only)",
+  "version": "1.3.0"
+}

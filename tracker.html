@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!-- Garland Dementia Care Tracker v1.3.0 — family use only, with consent. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland Dementia Care Tracker — Family Use Only</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f2f6f3; color: #222; }
+  header { padding: 18px 20px; background: linear-gradient(135deg, #14365d 0%, #0f766e 100%); color: #fff; border-bottom: 4px solid #FFCD00; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 4px 0 0; font-size: 18px; color: #e8f5e9; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #ccc; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .notice { background: #fff8e1; border: 1px solid #FFCD00; border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 18px; }
+  #outzone { display: none; background: #c62828; color: #fff; border-radius: 12px; padding: 16px; margin: 12px 0; font-size: 20px; font-weight: bold; text-align: center; }
+  #map { width: 100%; height: 220px; background: #e8f5e9; border: 2px solid #0f766e; border-radius: 12px; position: relative; overflow: hidden; }
+  #safezone { position: absolute; left: 25%; top: 20%; width: 50%; height: 60%; border: 3px dashed #0f766e; border-radius: 12px; }
+  #safezone span { position: absolute; top: -22px; left: 0; font-size: 15px; font-weight: bold; color: #0f766e; }
+  #dot { position: absolute; width: 22px; height: 22px; background: #0f766e; border: 3px solid #fff; border-radius: 50%; left: 48%; top: 45%; }
+  #dot.outside { background: #c62828; }
+  button { background: #0f766e; color: #fff; border: none; border-radius: 20px; padding: 12px 18px; font-weight: bold; cursor: pointer; font-size: 18px; margin: 4px; }
+  button.secondary { background: #555; }
+  button.danger { background: #c62828; }
+  button:disabled { background: #999; cursor: default; }
+  label { display: block; font-size: 18px; margin: 8px 0 2px; font-weight: bold; }
+  input { width: 100%; padding: 10px; font-size: 18px; border: 1px solid #999; border-radius: 8px; }
+  #log { background: #14365d; color: #e8f5e9; border-radius: 12px; padding: 12px; font-size: 18px; min-height: 90px; white-space: pre-wrap; }
+  .big { font-size: 20px; }
+
+  /* --- v1.3.0 app shell: navy / teal / gold, 18px body, separate pages --- */
+  :root { --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301; --gold2: #ffcd00; }
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .offline-line { max-width: 960px; margin: 0 auto; padding: 0 16px 8px; font-size: 15px; color: #5b6b7a; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 14px; font-weight: 700; padding: 12px 2px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Dementia Care Tracker</span><span class="version-badge">v1.3.0</span></div>
+<header>
+  <h1>Garland Dementia Care Tracker</h1>
+  <p>Family use only — with consent. Safe zone, alerts, and family contacts.</p>
+</header>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<main>
+  <div class="app-page active" id="page-home">
+  <div class="notice"><strong>Important:</strong> Family use only — with the person's consent, or with legal authority to act for them. If someone is in danger, call <strong>000</strong> in Australia, and tell a trusted person near you.</div>
+
+  <div id="outzone" role="alert">OUT OF ZONE — Alex has left the safe zone</div>
+
+  <div class="card">
+    <h2>Alex</h2>
+    <p class="big" id="status">Status: Safe — inside the safe zone</p>
+    <p id="loc">Location: Home area — GPS: -26.6520, 153.0950</p>
+    <p id="dist">Distance from home: 0 m — safe zone radius: 200 m</p>
+    <div id="map" aria-label="Map — home area">
+      <div id="safezone"><span>SAFE ZONE — Home</span></div>
+      <div id="dot" aria-label="Alex, location"></div>
+    </div>
+    <p>
+      <button onclick="movePerson('home')">At home</button>
+      <button onclick="movePerson('garden')">In the garden</button>
+      <button onclick="movePerson('outside')">Leave safe zone</button>
+      <button class="secondary" onclick="movePerson('back')">Back inside</button>
+    </p>
+    <p><button class="danger" onclick="needHelp()">I NEED HELP</button></p>
+    <p><button class="danger" id="notifyBtn" onclick="notifyNextOfKin()" disabled>Notify Next of Kin</button></p>
+    <p id="notifyMsg"></p>
+  </div>
+
+  </div>
+  <div class="app-page" id="page-location"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Location page. Set a home location and safe-zone radius, then check the location.</p>
+  <div class="card">
+    <h2>GPS location</h2>
+    <p>Set a home location and safe-zone radius. Your entries stay on this device.</p>
+    <label for="homeLat">Home latitude</label>
+    <input id="homeLat" type="number" step="0.0001" value="-26.6520">
+    <label for="homeLon">Home longitude</label>
+    <input id="homeLon" type="number" step="0.0001" value="153.0950">
+    <label for="radius">Safe-zone radius (metres)</label>
+    <input id="radius" type="number" min="50" max="5000" step="50" value="200">
+    <p><button onclick="setHome()">Set Home Location</button></p>
+    <label for="curLat">Current latitude</label>
+    <input id="curLat" type="number" step="0.0001" value="-26.6520">
+    <label for="curLon">Current longitude</label>
+    <input id="curLon" type="number" step="0.0001" value="153.0950">
+    <p>
+      <button onclick="checkGps()">Check location</button>
+      <button class="secondary" onclick="gpsOutside()">Move outside zone</button>
+    </p>
+    <p id="gpsMsg">Home is set to -26.6520, 153.0950, radius 200 m.</p>
+  </div>
+
+  </div>
+  <div class="app-page" id="page-contacts"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Contacts page. Your family contacts are listed here.</p>
+  <div class="card">
+    <h2>Family contacts — next of kin</h2>
+    <ul>
+      <li>Sam — daughter, next of kin</li>
+      <li>Pat — son</li>
+      <li>Support worker</li>
+    </ul>
+    <p>Put your own family contacts in <code>config.example.json</code>. Keep that file private on your own device.</p>
+  </div>
+
+  </div>
+  <div class="app-page" id="page-alerts"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Alerts page. Alerts appear here when Alex leaves the safe zone.</p>
+  <div class="card">
+    <h2>Alerts</h2>
+    <div id="log">No alerts yet. Tap "Leave safe zone" to see an alert.</div>
+  </div>
+  </div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><h2>Settings</h2>
+<div class="card"><h3>Display</h3>
+<p><button type="button" class="text-size-btn" onclick="toggleTextSize()">Bigger text</button></p>
+<p><button type="button" class="secondary" onclick="resetTracker()">Reset — back home, clear alerts</button></p></div>
+
+<div class="card"><h3>Offline mode</h3>
+<p>Offline mode is on — this app works without internet. Nothing is sent anywhere.</p></div>
+<div class="card"><h3>Privacy</h3>
+<p>No account, no login. What you enter stays on this device. Nothing is collected, stored online, or shared.</p></div>
+</div>
+  <div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><div class="card"><h3>How to use this tracker</h3><ul><li>Tap “Leave safe zone” to see the OUT OF ZONE alert, then “Back inside” to clear it.</li><li>On the Location page, set a home location and safe-zone radius, then tap “Check location”.</li><li>Tap “Notify Next of Kin” when Alex is out of zone — it logs the notification on this device.</li><li>Tap “I NEED HELP” if Alex needs help — then tell someone near you, or call 000 if in danger.</li></ul><h3>Need help?</h3><p><strong>Help numbers — Australia:</strong> Emergency <strong>000</strong> — if someone is in danger, call 000 now. Dementia Australia <strong>1800 100 500</strong>. Tell a trusted person near you. This app does not call anyone — you, or a person near you, must make the call.</p><p>This app works offline, saves nothing online, and sends nothing anywhere.</p></div></div>
+</main>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Tracker</button><button type="button" data-page="location" onclick="showAppPage('location')">📍 Location</button><button type="button" data-page="contacts" onclick="showAppPage('contacts')">👨‍👩‍👧 Contacts</button><button type="button" data-page="alerts" onclick="showAppPage('alerts')">🔔 Alerts</button><button type="button" data-page="settings" onclick="showAppPage('settings')">⚙️ Settings</button><button type="button" data-page="help" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+
+<script>
+/* v1.3.0 app shell: separate pages + text size */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+  window.__bigText = false;
+  window.toggleTextSize = function(){
+    window.__bigText = !window.__bigText;
+    document.body.style.fontSize = window.__bigText ? "21px" : "18px";
+    var btns = document.querySelectorAll(".text-size-btn");
+    for (var i=0;i<btns.length;i++){ btns[i].textContent = window.__bigText ? "Normal text" : "Bigger text"; }
+  };
+})();
+</script>
+
+<script>
+  var alerts = [];
+  var homeLat = -26.6520, homeLon = 153.0950, radiusM = 200;
+  function log(msg) {
+    alerts.push(msg);
+    document.getElementById('log').textContent = alerts.slice(-6).join('\n');
+  }
+  function showOutZone(on) {
+    document.getElementById('outzone').style.display = on ? 'block' : 'none';
+    document.getElementById('notifyBtn').disabled = !on;
+    document.getElementById('dot').classList.toggle('outside', on);
+  }
+  function movePerson(where) {
+    var dot = document.getElementById('dot');
+    var status = document.getElementById('status');
+    var loc = document.getElementById('loc');
+    if (where === 'home') {
+      dot.style.left = '48%'; dot.style.top = '45%';
+      status.textContent = 'Status: Safe — inside the safe zone';
+      loc.textContent = 'Location: Home area — GPS: -26.6520, 153.0950';
+      document.getElementById('dist').textContent = 'Distance from home: 0 m — safe zone radius: ' + radiusM + ' m';
+      document.getElementById('notifyMsg').textContent = '';
+      showOutZone(false);
+      log('Alex is at home. Safe.');
+    } else if (where === 'garden') {
+      dot.style.left = '60%'; dot.style.top = '55%';
+      status.textContent = 'Status: Safe — in the garden, inside the safe zone';
+      loc.textContent = 'Location: Garden';
+      document.getElementById('dist').textContent = 'Distance from home: inside the safe zone — safe zone radius: ' + radiusM + ' m';
+      document.getElementById('notifyMsg').textContent = '';
+      showOutZone(false);
+      log('Alex is in the garden. Safe.');
+    } else if (where === 'outside') {
+      dot.style.left = '85%'; dot.style.top = '20%';
+      status.textContent = 'Status: ALERT — Alex has left the safe zone';
+      loc.textContent = 'Location: Outside safe zone';
+      document.getElementById('dist').textContent = 'Distance from home: outside the safe zone — safe zone radius: ' + radiusM + ' m';
+      showOutZone(true);
+      log('ALERT: Alex left the safe zone. Please check on Alex.');
+    } else if (where === 'back') {
+      dot.style.left = '48%'; dot.style.top = '45%';
+      status.textContent = 'Status: Safe — back inside the safe zone';
+      loc.textContent = 'Location: Home area — GPS: -26.6520, 153.0950';
+      document.getElementById('dist').textContent = 'Distance from home: 0 m — safe zone radius: ' + radiusM + ' m';
+      document.getElementById('notifyMsg').textContent = '';
+      showOutZone(false);
+      log('Alex is back inside the safe zone. Safe.');
+    }
+  }
+  function needHelp() {
+    log('HELP: Alex pressed "I need help". Tell a trusted person near you, or call 000 in Australia if in danger.');
+    document.getElementById('status').textContent = 'Status: HELP requested — tell someone near you, or call 000 if in danger.';
+  }
+  function notifyNextOfKin() {
+    document.getElementById('notifyMsg').textContent = 'Notification logged for Sam — next of kin. Recorded on this device.';
+    log('NOTIFY: Sam (next of kin) — Alex left the safe zone. Logged on this device.');
+  }
+  function haversine(lat1, lon1, lat2, lon2) {
+    var R = 6371000, toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function setHome() {
+    homeLat = parseFloat(document.getElementById('homeLat').value);
+    homeLon = parseFloat(document.getElementById('homeLon').value);
+    radiusM = parseInt(document.getElementById('radius').value, 10) || 200;
+    if (!isFinite(homeLat) || !isFinite(homeLon) || radiusM < 50 || radiusM > 5000) {
+      document.getElementById('gpsMsg').textContent = 'Please enter valid coordinates and a radius between 50 m and 5000 m.';
+      return;
+    }
+    document.getElementById('gpsMsg').textContent = 'Home set: ' + homeLat.toFixed(4) + ', ' + homeLon.toFixed(4) + ', radius ' + radiusM + ' m. Stored on this device only.';
+    log('Home location set: ' + homeLat.toFixed(4) + ', ' + homeLon.toFixed(4) + ', radius ' + radiusM + ' m.');
+    checkGps();
+  }
+  function checkGps() {
+    var lat = parseFloat(document.getElementById('curLat').value);
+    var lon = parseFloat(document.getElementById('curLon').value);
+    if (!isFinite(lat) || !isFinite(lon)) {
+      document.getElementById('gpsMsg').textContent = 'Please enter valid coordinates.';
+      return;
+    }
+    var d = Math.round(haversine(homeLat, homeLon, lat, lon));
+    var inside = d <= radiusM;
+    var dot = document.getElementById('dot');
+    if (inside) { dot.style.left = '48%'; dot.style.top = '45%'; }
+    else { dot.style.left = '85%'; dot.style.top = '20%'; }
+    var dot = document.getElementById('dot');
+    if (inside) { dot.style.left = '48%'; dot.style.top = '45%'; }
+    else { dot.style.left = '85%'; dot.style.top = '20%'; }
+    var dot = document.getElementById('dot');
+    if (inside) { dot.style.left = '48%'; dot.style.top = '45%'; }
+    else { dot.style.left = '85%'; dot.style.top = '20%'; }
+    document.getElementById('dist').textContent = 'Distance from home: ' + d + ' m — safe zone radius: ' + radiusM + ' m';
+    document.getElementById('loc').textContent = 'Location: GPS: ' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ' — ' + d + ' m from home';
+    if (inside) {
+      document.getElementById('status').textContent = 'Status: Safe — inside the safe zone (' + d + ' m from home)';
+      document.getElementById('notifyMsg').textContent = '';
+      showOutZone(false);
+      log('Location check: Alex is ' + d + ' m from home — inside the safe zone.');
+    } else {
+      document.getElementById('status').textContent = 'Status: ALERT — Alex has left the safe zone (' + d + ' m from home)';
+      showOutZone(true);
+      log('ALERT: Alex is ' + d + ' m from home — outside the ' + radiusM + ' m safe zone.');
+    }
+  }
+  function gpsOutside() {
+    var offsetDeg = (radiusM + 200) / 111320;
+    document.getElementById('curLat').value = (homeLat - offsetDeg).toFixed(4);
+    document.getElementById('curLon').value = homeLon.toFixed(4);
+    checkGps();
+  }
+  function resetTracker() {
+    homeLat = -26.6520; homeLon = 153.0950; radiusM = 200;
+    document.getElementById('homeLat').value = '-26.6520';
+    document.getElementById('homeLon').value = '153.0950';
+    document.getElementById('radius').value = '200';
+    document.getElementById('curLat').value = '-26.6520';
+    document.getElementById('curLon').value = '153.0950';
+    document.getElementById('gpsMsg').textContent = 'Home is set to -26.6520, 153.0950, radius 200 m.';
+    movePerson('home');
+    alerts = [];
+    document.getElementById('log').textContent = 'No alerts yet. Tap "Leave safe zone" to see an alert.';
+    showAppPage('home');
+  }
+</script>
+</body>
+</html>
