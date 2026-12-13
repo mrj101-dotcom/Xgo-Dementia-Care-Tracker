@@ -1,4 +1,4 @@
-# Open Source — Garland Dementia Care Tracker
+# Open Source — Xgo Dementia Care Tracker
 
 ## Licence
 

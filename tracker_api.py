@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Garland Dementia Care Tracker API v1.3.0.
+"""Xgo Dementia Care Tracker API v1.3.2.
 
 Simulated GPS only. No real GPS, no real tracking, no real person,
 no real alerts sent. Families must have consent / legal authority.
@@ -14,7 +14,7 @@ import math
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-VERSION = "1.3.0"
+VERSION = "1.3.2"
 
 # Demo data only — made-up person, simulated GPS, no real location.
 STATE = {
@@ -129,8 +129,8 @@ def get_alerts():
 
 
 def run_demo():
-    print("Garland Dementia Care Tracker API — demo")
-    print("1. health:", {"status": "ok", "service": "Garland Dementia Care Tracker API", "version": VERSION})
+    print("Xgo Dementia Care Tracker API — demo")
+    print("1. health:", {"status": "ok", "service": "Xgo Dementia Care Tracker API", "version": VERSION})
     print("2. location:", json.dumps(get_location()))
     print("3. move outside (grid only — demo GPS unchanged):", json.dumps(set_location(85, 20, "Outside safe zone")))
     print("4. set GPS home:", json.dumps(set_gps_home(-26.6520, 153.0950, 200)))
@@ -152,7 +152,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self._send({"status": "ok", "service": "Garland Dementia Care Tracker API", "version": VERSION})
+            self._send({"status": "ok", "service": "Xgo Dementia Care Tracker API", "version": VERSION})
         elif self.path == "/location":
             self._send(get_location())
         elif self.path == "/alerts":
@@ -196,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Garland Dementia Care Tracker API (demo only)")
+    p = argparse.ArgumentParser(description="Xgo Dementia Care Tracker API (demo only)")
     p.add_argument("--demo", action="store_true", help="run demo checks")
     p.add_argument("--serve", action="store_true", help="serve locally on 127.0.0.1:8766")
     p.add_argument("--version", action="store_true", help="show version")

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Garland Dementia Care Tracker v1.3.0 — family use only, with consent. -->
+<!-- Xgo Dementia Care Tracker v1.3.2 — family use only, with consent. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garland Dementia Care Tracker — Family Use Only</title>
+<title>Xgo Dementia Care Tracker — Family Use Only</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f2f6f3; color: #222; }
@@ -29,7 +29,7 @@
   #log { background: #14365d; color: #e8f5e9; border-radius: 12px; padding: 12px; font-size: 18px; min-height: 90px; white-space: pre-wrap; }
   .big { font-size: 20px; }
 
-  /* --- v1.3.0 app shell: navy / teal / gold, 18px body, separate pages --- */
+  /* --- v1.3.2 app shell: navy / teal / gold, 18px body, separate pages --- */
   :root { --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301; --gold2: #ffcd00; }
   body { font-size: 18px; padding-bottom: 84px; }
   h1 { font-size: 26px; }
@@ -55,9 +55,9 @@
 </style>
 </head>
 <body>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Dementia Care Tracker</span><span class="version-badge">v1.3.0</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Dementia Care Tracker</span><span class="version-badge">v1.3.2</span></div>
 <header>
-  <h1>Garland Dementia Care Tracker</h1>
+  <h1>Xgo Dementia Care Tracker</h1>
   <p>Family use only — with consent. Safe zone, alerts, and family contacts.</p>
 </header>
 <div class="offline-line">Offline mode &middot; Data stays on this device</div>
@@ -144,7 +144,7 @@
 <nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Tracker</button><button type="button" data-page="location" onclick="showAppPage('location')">📍 Location</button><button type="button" data-page="contacts" onclick="showAppPage('contacts')">👨‍👩‍👧 Contacts</button><button type="button" data-page="alerts" onclick="showAppPage('alerts')">🔔 Alerts</button><button type="button" data-page="settings" onclick="showAppPage('settings')">⚙️ Settings</button><button type="button" data-page="help" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
 
 <script>
-/* v1.3.0 app shell: separate pages + text size */
+/* v1.3.2 app shell: separate pages + text size */
 (function(){
   var toastTimer = null;
   window.showAppPage = function(name){

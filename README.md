@@ -1,6 +1,6 @@
-# Garland Dementia Care Tracker — Open Source / API, Family Use Only
+# Xgo Dementia Care Tracker — Open Source / API, Family Use Only
 
-**Price: US$49 — demo only, simulated GPS, no real GPS, no real tracking, no real alerts sent. Version 1.3.0.**
+**Price: US$49 — demo only, simulated GPS, no real GPS, no real tracking, no real alerts sent. Version 1.3.2.**
 
 ## What it is
 
@@ -77,6 +77,26 @@ See `OPEN_SOURCE.md`. MIT licence — families and developers can use, change an
 - Config validated as JSON, version 1.3.0, no real keys — passed.
 - Re-zipped and verified with `unzip -t` — passed.
 
+## What's new in v1.3.2 (Dec 2026)
+
+- Gemini upgraded to Gemini 3: default model `gemini-3.8-flash` (1,048,576 token context, 64,000 token output, multimodal text/image/audio/video), pro option `gemini-3-pro`. No Gemini 5 exists as of Dec 2026. Prices and honest limits unchanged.
+
+## What's new in v1.3.1 (Dec 2026)
+
+- **Gemini-ready:** optional Google Gemini support (see below). The app still works fully offline as a demo with no key.
+
+## Gemini (optional — buyer's own key)
+
+With a key, Gemini can summarise the day's care notes and routine in plain language for family, and help draft gentle reminder wording. It never tracks a real person and never gives medical advice.
+
+Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/audio/video in, 1,048,576 token context, 64,000 token output), with Gemini 3 Pro as the pro option. To use it, the buyer gets their own free key from Google AI Studio (https://aistudio.google.com) and puts it in `GEMINI_API_KEY` or the `gemini` block in `config.example.json` — no key is included, and the placeholder is empty on purpose. Full details: GEMINI.md.
+
+No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
+
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+
+Gemini is optional and the app works offline as a demo without it. No medical advice is given, and no personal data is sent to any API by default.
+
 ## Future-proofing
 
-Standard library only, no external packages, offline demo, no hardcoded keys, version 1.3.0. If a platform changes its API, update the API file only — the demo page does not depend on any outside service.
+Standard library only, no external packages, offline demo, no hardcoded keys, version 1.3.2. If a platform changes its API, update the API file only — the demo page does not depend on any outside service.
